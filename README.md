@@ -4,7 +4,7 @@
 
 Every ship in the sky just turned around. They’re coming back for you.
 
-A first-person flight over Khepri with Kit, your onboard AI. Choose the full flight (about 46 minutes), the shorter cut (26 minutes), or Below the Firing Line for a low-altitude run.
+Take one continuous flight over Khepri with Kit, your onboard AI. The journey takes about 46 minutes. **Begin flight** takes you to the launch deck. If you need a break, pause and return with **Continue flight**.
 
 Use a desktop browser with WebGL 2 and hardware acceleration. The first launch downloads about 90 MB of flight data. Music streams during the flight. Saves stay in this browser.
 
