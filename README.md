@@ -1,13 +1,11 @@
-# LAST LIGHT
+# LAST LIGHT · AFTERBURN
 
-[Play Last Light](https://bantam-admin.github.io/last-light/)
+[Play Last Light · Afterburn](https://bantam-admin.github.io/last-light/)
 
-Every ship in the sky just turned around. They’re coming back for you.
+The new 31-minute cut of the cockpit thriller. One continuous flight through the fleet, the storm and the ribs, with Kit on the radio.
 
-Take one continuous flight over Khepri with Kit, your onboard AI. The journey takes about 46 minutes. **Begin flight** takes you to the launch deck. If you need a break, pause and return with **Continue flight**.
+**Begin flight** takes you to the launch deck. If you need a break, pause and return with **Continue flight**. Use a desktop browser with WebGL 2 and hardware acceleration. The first launch downloads the flight data; music streams as you fly. Saves stay in this browser.
 
-Use a desktop browser with WebGL 2 and hardware acceleration. The first launch downloads about 90 MB of flight data. Music streams during the flight. Saves stay in this browser.
+Use **WASD** to steer and pitch, **Q / E** to roll and **L** to level out. **Z / C** and **R / F** fire the lateral and vertical jets. **Tab** and the arrow keys look around. **Space** fires and **X** launches a missile. **B** operates a switch, **I** ignites and **G** works the guard. **Y / N** authorise or withhold at a decision. **H** shows the flight cues and **Esc** or **P** pauses. Controls and Settings include gamepad support, rebinding, captions, reduced motion and optional steering help.
 
-Use **WASD** to steer, **Q / E** to roll, **L** to level out, **B** to operate a switch and **Esc** to pause. Hold **Tab** and use the arrow keys to look around. Controls and Settings include gamepad support, rebinding, captions, reduced motion and optional steering help.
-
-This repository contains the playable web edition. [Third-party notices](Notices.txt)
+This repository contains the playable web cut. [Third-party notices](Notices.txt)
