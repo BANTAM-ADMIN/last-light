@@ -135,6 +135,7 @@ export function createTouch(root,leave){
  function menuView(){
   if(!screen||!page||menu.length<5)return
   const guide=guides[method]
+  panel.dataset.page=String(page)
   choose.textContent=method
   choose.hidden=page!==1&&page!==2&&page!==4&&page!==5
   $('#touchSub').textContent=page===4?(active?'Tap a setting to change it':'Use left or right to adjust'):page===5?(active?'Tap a control for help':'Select a control for help'):menu[1]

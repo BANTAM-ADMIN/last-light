@@ -7,19 +7,27 @@
 <meta name="description" content="Fly the Kestrel home. For headsets, computers, tablets and phones.">
 <link rel="icon" href="icon.svg">
 <link rel="apple-touch-icon" href="icon-180.png">
-<link rel="manifest" href="app.webmanifest?v=0fb6f99356cd5506">
+<link rel="manifest" href="app.webmanifest?v=f12bbe5c3e4d85d9">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Afterburn">
 <title>Last Light · Afterburn V2</title>
-<link rel="stylesheet" href="flight.css?v=0fb6f99356cd5506">
+<link rel="stylesheet" href="flight.css?v=f12bbe5c3e4d85d9">
 </head>
 <body>
 <canvas id="canvas" width="1280" height="720"></canvas>
+<svg class="defs" width="0" height="0" aria-hidden="true">
+  <defs>
+    <linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef4ff"/><stop offset=".3" stop-color="#fff1d6"/><stop offset=".6" stop-color="#ffcf7f"/><stop offset=".63" stop-color="#ffb03c"/><stop offset=".76" stop-color="#ff6a1c"/><stop offset="1" stop-color="#d8240a"/></linearGradient>
+    <linearGradient id="edge"><stop offset="0" stop-color="#ff8a2a" stop-opacity="0"/><stop offset=".3" stop-color="#ffb35a"/><stop offset=".5" stop-color="#fff6df"/><stop offset=".7" stop-color="#ffb35a"/><stop offset="1" stop-color="#ff8a2a" stop-opacity="0"/></linearGradient>
+    <clipPath id="split"><path d="M-20-250H1300V-95.500H-20zM-20-89.500H1300V20H-20z"/></clipPath>
+    <path id="letters" d="M3.4 0 83.8 -240H150.4L134.7 0H91.8L97 -52.5H62.1L46.4 0ZM73.4 -89.4H100.5L105.8 -142.5L114 -203.1H105.6L89.4 -142.5ZM154.2 0 202.2 -240H301.5L294.1 -203.1H236.7L224.1 -140.4H278.6L271.2 -103.5H216.8L196.1 0ZM302.2 0 342.9 -203.1H305.4L312.8 -240H429.6L422.2 -203.1H384.7L344.1 0ZM399.4 0 447.4 -240H546.8L539.4 -203.1H481.9L469.4 -140.4H523.8L516.5 -103.5H462L448.7 -36.9H506.1L498.8 0ZM521.4 0 569.4 -240H624.6Q656.5 -240 668.2 -227Q679.9 -214 674.9 -183.9Q673.4 -174.9 672.1 -167.9Q670.7 -160.9 669.3 -154.1Q667.8 -147.2 665.8 -138.3Q661.4 -119.5 653.2 -107.5Q645.1 -95.5 631.6 -89.2L641.5 0H597.1L590.8 -82.3H579.7L563.2 0ZM587.1 -119.2H600.4Q610 -119.2 615.7 -123.7Q621.3 -128.1 623.3 -136.2Q625.4 -144.2 627.2 -152.7Q629.1 -161.2 630.6 -169.7Q632.2 -178.2 633.3 -186.2Q634.5 -194.4 630.7 -198.8Q626.8 -203.1 617.2 -203.1H603.9ZM663.3 0 711.3 -240H764.4Q796.4 -240 808.5 -227Q820.6 -214 814.5 -183.9Q813.4 -178.3 812.5 -173.6Q811.5 -168.8 810.3 -164.1Q806 -148.2 798.2 -138.8Q790.3 -129.4 776.7 -125.1L775.3 -118.2Q787.6 -113.8 791.9 -104.3Q796.1 -94.8 793.4 -78.5Q792.5 -72.5 791.5 -67.3Q790.5 -62.2 789 -56.1Q781.8 -26.1 765.1 -13Q748.4 0 716.4 0ZM712.5 -36.9H723.8Q733.2 -36.9 739.3 -41.9Q745.3 -46.9 747.2 -56.5Q748.3 -61.8 749.2 -66.6Q750.2 -71.4 751.2 -76.5Q754.1 -91.2 750.7 -97.3Q747.3 -103.5 737 -103.5H725.9ZM733.2 -140.4H744.3Q753.9 -140.4 760.2 -146.8Q766.6 -153.3 768.9 -165.2Q770 -170.5 771 -175.7Q772.1 -180.9 773.1 -186.2Q774.8 -194.4 770.6 -198.8Q766.5 -203.1 757 -203.1H745.8ZM861.5 2.9Q829.4 2.9 818.2 -10.5Q807 -23.8 812.7 -54.8Q821.3 -100.6 830.6 -147.4Q840 -194.1 849.8 -240H891.6Q884.9 -209.4 878.2 -176.5Q871.6 -143.5 865.2 -110.6Q858.8 -77.7 853 -46.9Q851.5 -39.3 855.4 -35.2Q859.4 -31.2 868.3 -31.2Q877.3 -31.2 882.7 -35.2Q888.1 -39.3 889.6 -46.9Q896 -77.7 902.8 -110.6Q909.7 -143.5 916.2 -176.5Q922.7 -209.4 928.2 -240H970Q961.6 -194.1 952.3 -147.4Q942.9 -100.6 933 -54.8Q926.4 -23.8 909.9 -10.5Q893.4 2.9 861.5 2.9ZM948.5 0 996.5 -240H1051.7Q1083.6 -240 1095.3 -227Q1106.9 -214 1101.9 -183.9Q1100.4 -174.9 1099.1 -167.9Q1097.8 -160.9 1096.3 -154.1Q1094.9 -147.2 1092.8 -138.3Q1088.5 -119.5 1080.3 -107.5Q1072.1 -95.5 1058.7 -89.2L1068.6 0H1024.2L1017.9 -82.3H1006.8L990.3 0ZM1014.1 -119.2H1027.5Q1037.1 -119.2 1042.7 -123.7Q1048.3 -128.1 1050.4 -136.2Q1052.4 -144.2 1054.3 -152.7Q1056.2 -161.2 1057.7 -169.7Q1059.2 -178.2 1060.4 -186.2Q1061.6 -194.4 1057.7 -198.8Q1053.9 -203.1 1044.3 -203.1H1030.9ZM1090.3 0 1138.3 -240H1199.5L1201.6 -163.5L1193.4 -36.9H1201.1L1213.8 -139.3L1230.6 -240H1271.1L1223.1 0H1158.7L1157.1 -79.5L1169 -203.4H1160.7L1145.6 -91.8L1130.8 0Z"/>
+  </defs>
+</svg>
 <main>
-  <small>LAST LIGHT &nbsp; / &nbsp; FLIGHT 02</small>
-  <h1>AFTERBURN</h1>
+  <small>LAST LIGHT</small>
+  <h1><svg class="wordmark" viewBox="0 -246 1275 254" role="img" aria-label="Afterburn"><g clip-path="url(#split)"><use href="#letters" fill="url(#dusk)"/></g><rect class="burn" x="-120" y="-94.500" width="1520" height="4" fill="url(#edge)"/><rect class="halo" x="-120" y="-104" width="1520" height="23" rx="11" fill="url(#edge)"/></svg></h1>
   <p id="status" role="status">Checking flight systems…</p>
   <progress value="0" max="1"></progress>
   <div><button id="vr" hidden disabled>Enter VR</button> <button id="flat" disabled>Play on screen</button> <button id="full" class="quiet" hidden>Full screen</button></div>
@@ -36,7 +44,7 @@
 <section id="touch" hidden aria-label="Flight controls">
   <div id="touchMenu" hidden>
     <header>
-      <div><small id="touchSub"></small><h2 id="touchTitle"></h2></div>
+      <div><small id="touchSub"></small><svg class="wordmark menu-mark" viewBox="0 -246 1275 254" role="img" aria-label="Afterburn"><g clip-path="url(#split)"><use href="#letters" fill="url(#dusk)"/></g><rect class="burn" x="-120" y="-94.500" width="1520" height="4" fill="url(#edge)"/><rect class="halo" x="-120" y="-104" width="1520" height="23" rx="11" fill="url(#edge)"/></svg><h2 id="touchTitle"></h2></div>
       <div class="menu-nav">
         <button id="chooseInput" aria-label="Cycle control hints" title="Change control hints and on-screen buttons">Touch</button>
         <button id="touchBack">Back</button>
@@ -77,7 +85,7 @@
     </div>
   </div>
 </section>
-<script src="game.js?v=0fb6f99356cd5506"></script>
-<script type="module" src="flight.mjs?v=0fb6f99356cd5506"></script>
+<script src="game.js?v=f12bbe5c3e4d85d9"></script>
+<script type="module" src="flight.mjs?v=f12bbe5c3e4d85d9"></script>
 </body>
 </html>

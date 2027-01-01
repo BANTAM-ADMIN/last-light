@@ -34215,9 +34215,11 @@ vec3 pressureTrace(vec3 scene,vec2 glass){
     fx("little", 0.13);
     haptic("left", 0.09, 16);
   };
+  var overture = { from: 8.3 / 25.2, length: 34, fade: 1.5 };
   var Menu = class {
     constructor(pref, save) {
       __publicField(this, "game", new Flight("flight", settings.difficulty));
+      __publicField(this, "title");
       __publicField(this, "page", 1 /* Home */);
       __publicField(this, "cursor", 0);
       __publicField(this, "saved");
@@ -34251,6 +34253,24 @@ vec3 pressureTrace(vec3 scene,vec2 glass){
         }
       } catch (e) {
       }
+      this.raise();
+    }
+    raise() {
+      const g = this.game = this.title = new Flight("flight", "story");
+      g.start("contact", overture.from, 0);
+      g.jump = "title";
+    }
+    // How bright the scene behind the title is: 0 in flight, just above it while one sunset gives way to the next.
+    get glow() {
+      if (!this.title) return 0;
+      const t = this.title.s.t, up = Math.min(1, t / overture.fade), down = Math.min(1, Math.max(0, (overture.length - t) / overture.fade));
+      return 1e-3 + 0.999 * up * up * (3 - 2 * up) * down * down * (3 - 2 * down);
+    }
+    // One step of the scene. The caller flies it.
+    overture(fly) {
+      if (!this.title) return;
+      if (this.title.s.t >= overture.length) this.raise();
+      fly(this.title);
     }
     store(live2 = true) {
       const g = this.game;
@@ -34264,6 +34284,8 @@ vec3 pressureTrace(vec3 scene,vec2 glass){
       this.dirty = true;
       this.lock = 7;
       this.note = "";
+      if (page2 === 1 /* Home */ && !this.title) this.raise();
+      if (page2 === 0 /* Play */) this.title = void 0;
       if (page2 === 0 /* Play */) {
         this.suppress = this.old & ~2048 /* RightOnly */;
         send("menu", "");
@@ -35301,6 +35323,10 @@ vec3 pressureTrace(vec3 scene,vec2 glass){
         staged = 0;
         canceling = false;
         strafeMode = false;
+        for (; n < ticks; n++) m.overture((g2) => {
+          g2.tick(pilot(g2, { shoot: false, missiles: false, answer: true }));
+          g2.drain();
+        });
         break;
       }
       const g = m.game;
@@ -35556,7 +35582,7 @@ vec3 pressureTrace(vec3 scene,vec2 glass){
     }
     const dt = clamp2(s.t - lastTime);
     lastTime = s.t;
-    const key2 = s.awake && !dev.mute ? c.active : "";
+    const key2 = s.awake && !dev.mute && !m.title ? c.active : "";
     const kit = !!key2 && cast_default[key2].role === "Kit";
     const pair = key2 ? presence_default[key2] : void 0;
     a[3469 /* VOICE_AGE */] = key2 ? Math.max(0, s.t - c.at) : 0;
@@ -35582,6 +35608,7 @@ vec3 pressureTrace(vec3 scene,vec2 glass){
     const push = reserve * (1 - spoken2);
     a[89 /* AUDIO_GAIN */] = balance.gain * level * consoleLevel(settings.music * 0.1, 0.89) * (1 + 0.41254 * push);
     a[3474 /* MUSIC_EQ */] = balance.presence - 0.73 * spoken2 * reserve;
+    if (m.title) a[89 /* AUDIO_GAIN */] *= m.glow;
     send("music", live);
   }
   function update(g) {
@@ -35678,7 +35705,7 @@ vec3 pressureTrace(vec3 scene,vec2 glass){
     a[48 /* COMFORT */] = settings.motion;
     a[49 /* SUBS */] = +settings.subtitles;
     a[50 /* MUSIC */] = settings.music * 0.1;
-    a[51 /* SFX */] = settings.sound * 0.1;
+    a[51 /* SFX */] = settings.sound * 0.1 * (m.title ? 0.3 * m.glow : 1);
     a[52 /* HAPTICS */] = +settings.haptics;
     a[54 /* HOLD */] = s.call === "decide" ? 1 - s.link : s.hold / (s.call === "corelift" ? 2.5 : s.call === "scan" ? 0.87 : 0.18);
     a[55 /* GUNS */] = +gunsOnline(g);
@@ -35690,6 +35717,7 @@ vec3 pressureTrace(vec3 scene,vec2 glass){
     a[66 /* GUIDE_BANK */] = dir.tilt;
     a[67 /* CHARGE */] = s.charge;
     a[75 /* PAUSED */] = +(m.page !== 0 /* Play */);
+    a[114 /* TITLE */] = m.glow;
     a[76 /* MENU */] = m.page;
     a[77 /* SELECT */] = m.cursor;
     a[78 /* TOTAL */] = m.extra;
@@ -35814,8 +35842,8 @@ vec3 pressureTrace(vec3 scene,vec2 glass){
     send("section", id);
     send("goal", tidy(sec.goal));
     send("world", sec.world);
-    send("prompt", tidy(prompt(g, clearance4(g, a)).replace(/ {4,}/g, "   /   ")));
-    send("subtitle", sub2 && settings.subtitles ? tidy(sub2.role).toUpperCase() + "\n" + tidy(sub2.words) : "");
+    send("prompt", m.title ? "" : tidy(prompt(g, clearance4(g, a)).replace(/ {4,}/g, "   /   ")));
+    send("subtitle", sub2 && settings.subtitles && !m.title ? tidy(sub2.role).toUpperCase() + "\n" + tidy(sub2.words) : "");
     barriers(g);
     action(g, a);
     terrain(g);
