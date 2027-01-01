@@ -1,11 +1,17 @@
 # LAST LIGHT · AFTERBURN
 
-[Play Last Light · Afterburn](https://bantam-admin.github.io/last-light/)
+[Play Last Light · Afterburn](https://bantam-admin.github.io/last-light/) · [Get the Quest 2 app](https://github.com/BANTAM-ADMIN/last-light/releases/latest)
 
-The new 31-minute cut of the cockpit thriller. One continuous flight through the fleet, the storm and the ribs, with Kit on the radio.
+A cockpit thriller in one continuous 31-minute flight: through the fleet, the storm and the ribs, with Kit on the radio. This is the second version, 2.1.1.
 
-**Begin flight** takes you to the launch deck. If you need a break, pause and return with **Continue flight**. Use a browser with WebGL 2 and hardware acceleration. On phones, turn sideways for the widest view, drag to steer and drag a second finger to look around. Tap the pause icon to save and take a break. The first launch downloads the flight data. Songs load as you fly. Saves stay in this browser.
+**In a browser:** open the page on a computer, tablet or phone and choose **Play on screen**. In a headset's browser, choose **Enter VR**. It needs WebGL 2. The first start downloads about 280 to 340 MB. Saves stay in that browser.
 
-Use **WASD** to steer and pitch, **Q / E** to roll and **L** to level out. **Z / C** and **R / F** fire the lateral and vertical jets. **Tab** and the arrow keys look around. **Space** fires and **X** launches a missile. **B** operates a switch, **I** ignites and **G** works the guard. **Y / N** authorise or withhold at a decision. **H** shows the flight cues and **Esc** or **P** pauses. Controls and Settings include gamepad support, rebinding, captions, reduced motion and optional steering help.
+**On a Quest 2:** download the app from [Releases](https://github.com/BANTAM-ADMIN/last-light/releases/latest) and sideload it. It was made for and timed on a Quest 2.
 
-This repository contains the playable web cut. [Third-party notices](Notices.txt)
+**Controls**
+* Keyboard: **WASD** or arrows to steer, **Q / E** to roll, **Space** to fire, **R** to centre the view, **Esc** to pause. Drag to look around.
+* Touch: steer on the left, roll on the right, drag the view to look around. Turn a phone sideways for a wider view.
+* Gamepad: left stick to steer, right stick to roll, Start to pause.
+* VR: use your controllers. Click the right stick to recentre, hold it to pause.
+
+This repository contains the playable web version. [Third-party notices](Notices.txt) · [Licences](licenses)
