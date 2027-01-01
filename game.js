@@ -13434,7 +13434,7 @@ var Afterburn = (() => {
       case "courier":
         if (g.mode === "flight" || g.contacts.length) sayAt("race2", 0.056, 1, 0.24);
         if (!short2 && !rehearsing && h > 11.36 && h < 12.12) say(g, "hitBank", 2);
-        if (g.mode === "flight" && h > 15.29 && h < 15.64) say(g, "insideWake", 2);
+        if (g.mode === "flight" && h < 15.64 && after("hitBank", 0.1)) say(g, "insideWake", 2);
         break;
       case "shedding":
         if (h > 1.11 && h < 2.06) say(g, "bracePlates", 2);

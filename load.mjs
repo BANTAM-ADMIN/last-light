@@ -1,5 +1,5 @@
 // Brings the baked files of tools/web-pack.mjs into the engine and onto the graphics card.
-import {expand} from './wire.mjs?v=1737388ea5894450'
+import {expand} from './wire.mjs?v=fcce6a89a2fcb463'
 
 // A phone changes cells and a Wi-Fi link drops. Ask again before giving up.
 export async function fetched(path,options={}){
