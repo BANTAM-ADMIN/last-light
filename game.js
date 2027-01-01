@@ -19902,12 +19902,13 @@ var Afterburn = (() => {
   }
   function canopyControl(g, u) {
     if (!u.pitch && !u.yaw || g.s.call || g.section.ch === 9 || g.s.coda.at >= 0) return u;
+    if (turning > 0.99 && flight === g) return u;
     const level2 = g.section.ch < 2 ? 0 : g.holdingLow ? 1 : Math.max(
       smooth(0, 1, g.s.surface.departure),
       1 - smooth(clearance + 1, 17, g.low),
       inSong(g) ? swim(g) : 0
     );
-    return airframe(g, u, previousBank * (1 - level2), level2);
+    return airframe(g, u, wrap(previousBank) * (1 - level2), level2);
   }
   function entryControl(g, u, single) {
     const s = g.s, d = s.dive, t = tapeClock(g);
@@ -19965,11 +19966,11 @@ var Afterburn = (() => {
     const guide2 = pilot(g, { left: (wing || g.guideSide) < 0 });
     const steer2 = g.section.id === "theflood" ? guide2 : airframe(g, guide2, 0);
     const own = smooth(0.042, 0.82, hypot(u.yaw, u.pitch));
-    const turning = smooth(0.033, 0.39, Math.abs(u.roll));
+    const turning2 = smooth(0.033, 0.39, Math.abs(u.roll));
     return __spreadProps(__spreadValues({}, u), {
       yaw: mix(steer2.yaw, f.yaw, own),
       pitch: mix(steer2.pitch, f.pitch, own),
-      roll: mix(steer2.roll, u.roll, turning),
+      roll: mix(steer2.roll, u.roll, turning2),
       lift: u.lift,
       level: steer2.level && Math.abs(u.roll) < 0.093
     });
@@ -19984,6 +19985,7 @@ var Afterburn = (() => {
   var rest = 0;
   var outbound = 0;
   var previousBank = 0;
+  var turning = 0;
   var caught = false;
   var freeRoll = false;
   var catchWeight = 0;
@@ -19998,7 +20000,7 @@ var Afterburn = (() => {
     const entry2 = dive && live2 < wingTime;
     const active2 = open && (entry2 ? axis4 && !level2 : g.s.thrust > 0);
     const pressure5 = !active2 ? 0 : entry2 ? smooth(0.197, 0.506, Math.abs(a2[81 /* RIGHT_X */])) : smooth(0.038, 0.168, Math.abs(request));
-    const intent = pressure5 > 0.015;
+    const intent = pressure5 > 0.015, before = pilotAngle;
     if (intent) rest = Math.round((pilotAngle + 0.28 * pilotRate) / tau4) * tau4;
     const spin = entry2 ? signed(g.s.rollRate / (twist ? 3.42 : 2.53)) : request * (1.48 - 0.48 * Math.abs(request));
     if (!twist) outbound = 0;
@@ -20012,6 +20014,15 @@ var Afterburn = (() => {
     if (!intent && Math.abs(pilotAngle - rest) < 2e-4 && Math.abs(pilotRate) < 1e-3) {
       pilotAngle = rest;
       pilotRate = 0;
+    }
+    turning += (Number(open && inSong(g)) - turning) * (1 - Math.exp(-dt * 6.2));
+    if (turning < 2e-3) turning = 0;
+    if (turning > 0.998) turning = 1;
+    if (turning) {
+      const real = before + g.s.rollRate * dt + wrap(g.s.roll - before - g.s.rollRate * dt) * (1 - Math.exp(-dt * 11));
+      pilotAngle = mix(pilotAngle, real, turning);
+      pilotRate = mix(pilotRate, g.s.rollRate, turning);
+      rest = Math.round(pilotAngle / tau4) * tau4;
     }
   }
   function follow(axis4, target, dt, rate2, response) {
@@ -20042,6 +20053,8 @@ var Afterburn = (() => {
     if (reset) {
       pilotAngle = pilotRate = manualWeight = rest = outbound = priorRoll = catchWeight = 0;
       caught = freeRoll = false;
+      turning = Number(full2 && inSong(g) && s.awake);
+      if (turning) pilotAngle = wrap(s.roll);
     }
     const lip2 = id === "theflood" && s.timeHere >= 4.94 && s.timeHere <= 9.61;
     if (!lip2 && !caught) freeRoll = false;
@@ -20079,8 +20092,9 @@ var Afterburn = (() => {
     }
     a2[3540 /* RIG */] = angles[0];
     a2[3540 /* RIG */ + 1] = angles[1];
-    const desired2 = angles[2] + slot + pilotAngle;
-    previousBank = reset ? desired2 : previousBank + clamp(desired2 - previousBank, -1.234 * dt, 1.234 * dt);
+    const desired2 = mix(angles[2], s.bank, turning) + slot + pilotAngle;
+    const quick4 = (1.234 + 7 * turning) * dt;
+    previousBank = reset ? desired2 : previousBank + clamp(desired2 - previousBank, -quick4, quick4);
     a2[3540 /* RIG */ + 2] = previousBank;
     a2[3540 /* RIG */ + 3] = 1;
     flight = g;
@@ -31239,7 +31253,7 @@ vec3 pressureTrace(vec3 scene,vec2 glass){
       four(3548 /* FALL */, smooth(-0.11, 0.24, f.hit), rise2, smooth(1.53, 5.6, d), offset2);
       four(3552 /* SHOCK */, smooth(1.86, 6.44, d), flame2, d, jet2 * (0.62 + 0.08 * sin4(t * 8.5) + 0.05 * cos4(t * 12.53)));
       four(3556 /* CLASP */, a2[13 /* SHIFT */], smooth(5.71, 0.26, left2), light4, sideOf(g));
-      four(3560 /* BREACH */, n, incoming ? max2(0, a2[109 /* RANGE */] + 16) : 0, 0, 0);
+      four(3560 /* BREACH */, n, incoming ? max2(0, a2[109 /* RANGE */] + 16) : 0, +s.abyss.denied, 0);
     }
     moisture(g, water, glass);
     fingerprint(g, a2);
@@ -35315,7 +35329,7 @@ vec3 pressureTrace(vec3 scene,vec2 glass){
     if (!c && id === "theflood" && s.timeHere >= 5.17 && s.timeHere < 8.74)
       return rightOnly(pad.bits) ? "Grip + stick left    Bank into the surge" : "Right stick left    Bank into the surge";
     if (rightOnly(pad.bits)) {
-      if (c === "drain") return b.denied ? "A   Approve puncture" : "A   Drain the sac    B   Wait";
+      if (c === "drain") return b.denied ? "A   Fire" : "A   Fire    B   Wait";
       if (c === "decide" && !b.confirmed) {
         if (staged) return "A   Ignite    B   Cancel";
         if (secondSwitch(g)) return "A   Return knock    B   Reconsider    Up then A   Ignite";
@@ -35330,7 +35344,7 @@ vec3 pressureTrace(vec3 scene,vec2 glass){
       if (!c && id === "contact" && s.timeHere >= 6.3 && s.timeHere < 21)
         return s.timeHere < 14.5 ? "Right stick   Steer    Grip + stick   Roll" : "Hold stick   Pause    Tap stick   Center seat";
     }
-    if (c === "drain") return b.denied ? "X   Approve puncture" : "X   Drain the sac       B   Wait";
+    if (c === "drain") return b.denied ? "X   Fire" : "X   Fire       B   Wait";
     if (c === "decide") {
       if (b.confirmed) return "Turret charging";
       if (secondSwitch(g)) return "A   Return the knock      Y   Ignite      X   Fire";

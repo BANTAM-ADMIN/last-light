@@ -121,7 +121,7 @@ export function createTouch(root,leave){
   more.textContent=opened?'Close':choice?'More':'Systems'
   extra.hidden=!show;aux.hidden=!opened
   flight.classList.toggle('open',show)
-  $('[data-key=x] span').textContent=choice==='decide'?'Fire':choice==='drain'?'Drain':'Yes'
+  $('[data-key=x] span').textContent=choice==='decide'?'Fire':choice==='drain'?'Fire':'Yes'
   $('[data-key=b] span').textContent=prompt.includes('Reconsider')?'Reconsider':'Wait'
   $('[data-key=y]').hidden=!opened&&choice!=='decide'
   $('[data-key=guard]').hidden=!opened&&choice==='drain'

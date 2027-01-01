@@ -2,7 +2,7 @@
 
 [Play Last Light · Afterburn](https://bantam-admin.github.io/last-light/) · [Get the Quest 2 app](https://github.com/BANTAM-ADMIN/last-light/releases/latest)
 
-A cockpit thriller in one continuous 31-minute flight: through the fleet, the storm and the ribs, with Kit on the radio. This is the second version, 2.1.2.
+A cockpit thriller in one continuous 31-minute flight: through the fleet, the storm and the ribs, with Kit on the radio. This is the second version, 2.1.3.
 
 **In a browser:** open the page on a computer, tablet or phone and choose **Play on screen**. In a headset's browser, choose **Enter VR**. It needs WebGL 2. The first start downloads about 280 to 340 MB. Saves stay in that browser.
 
