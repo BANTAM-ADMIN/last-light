@@ -1,13 +1,14 @@
-import {controls,screenHint} from './controls.mjs?v=f12bbe5c3e4d85d9'
-import {createTouch,screenFields} from './touch.mjs?v=f12bbe5c3e4d85d9'
-import {createScreen} from './screen.mjs?v=f12bbe5c3e4d85d9'
-import {precisionTarget} from './depth.mjs?v=f12bbe5c3e4d85d9'
-import {fetched,pictures,load as bring} from './load.mjs?v=f12bbe5c3e4d85d9'
-import engine from './engine.mjs?v=f12bbe5c3e4d85d9'
+import {controls,screenHint} from './controls.mjs?v=11c300b50a614da9'
+import {createTouch,screenFields} from './touch.mjs?v=11c300b50a614da9'
+import {createScreen} from './screen.mjs?v=11c300b50a614da9'
+import {precisionTarget} from './depth.mjs?v=11c300b50a614da9'
+import {fetched,pictures,load as bring} from './load.mjs?v=11c300b50a614da9'
+import {createCount} from './count.mjs?v=11c300b50a614da9'
+import engine from './engine.mjs?v=11c300b50a614da9'
 const $=s=>document.querySelector(s), canvas=$('canvas'), main=$('main'), vr=$('#vr'),flat=$('#flat'),full=$('#full'), msg=$('#status'), progress=$('progress')
 const query=new URLSearchParams(location.search),keys=new Set(),status=s=>msg.textContent=s
 // The release number, written here by tools/web-stamp.mjs. All small files of one release are asked for with it.
-const build='f12bbe5c3e4d85d9',release=build==='local'?'':'?v='+build
+const build='11c300b50a614da9',release=build==='local'?'':'?v='+build
 // ?at=dive:.54 starts the first flight in the middle of a scene, as practice: the saved flight stays as it is. ?at=dive:.54:auto lets
 // the game fly itself. ?maps=webp takes the pictures for computers on a chip that could read those for phones.
 const [scene,part='0',hand]=(query.get('at')||'').split(':')
@@ -93,6 +94,7 @@ async function load(){
  }
  const read=k=>{try{return localStorage.getItem('afterburn.v2.'+k)||''}catch{return ''}}
  commit(Afterburn.boot(read('prefs'),read('save')))
+ count.opened()
  ready=true;flat.disabled=false;vr.hidden=!capable;vr.disabled=!capable
  status(capable?'Ready · Sit comfortably and look forward':'Ready · Screen mode')
  // The sounds of the later chapters arrive while you fly.
@@ -101,6 +103,7 @@ async function load(){
  diag.heapMB=Math.round(M.HEAPU8.length/1048576)
 }
 let latest
+const count=createCount(query,diag)
 function commit(state){
  M.HEAPF32.set(state,ptr);M._commit()
  latest=state
@@ -266,7 +269,7 @@ function frame(time,xf){
  // Touch taps survive display frames in which no simulation step runs.
  while(debt>=1){
   const stepPad=!xf?touch.read(pad):pad
-  commit(Afterburn.step(...stepPad,hx,hy,1));debt--
+  commit(Afterburn.step(...stepPad,hx,hy,1));count.step(latest,!!xr);debt--
  }
  diag.kitLevel=sound()
  const dest=M.eyeFB,layer=xr?.renderState.baseLayer
